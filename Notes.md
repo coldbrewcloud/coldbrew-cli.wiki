@@ -1,8 +1,10 @@
-## coldbrew CLI usage
+## Main functions
 
-`$ coldbrew setup`
+`$ coldbrew setup -O {configfile}`
+- (if not exists) creates config file with default setups (default config file name: `coldbrew.yaml`)
+- creates all required AWS resources based on config file
 
-`$ coldbrew deploy`
+`$ coldbrew deploy [run-time-override-options]`
 - deploy new version of app
 
 `$ coldbrew status`
@@ -32,8 +34,9 @@
 
 Minimum:
 ```yaml
-app:
-  name: echo     # default: app directory name
+name: echo       # default: use app directory name
+
+resources:
   cpu: 1.0       # default: 0.5
   memory: 200M   # default: 500M
   units: 4       # default: 1
