@@ -1,7 +1,7 @@
 ## Main functions
 
 `$ coldbrew setup -O {configfile}`
-- (if not exists) creates config file with default setups (default config file name: `coldbrew.yaml`)
+- (if not exists) creates config file with default setups (default config file name: `coldbrew.conf`)
 - creates all required AWS resources based on config file
 
 `$ coldbrew deploy`
