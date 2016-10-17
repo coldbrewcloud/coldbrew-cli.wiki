@@ -12,7 +12,7 @@
 - `--help` or `--help-long`: show help
 - `--version`: show CLI version
 
-## Main functions
+## Main Commands
 
 `$ coldbrew init`
 - Creates a configuration file with auto-default values.
@@ -44,7 +44,7 @@
 `$ coldbrew destroy`
 - Deletes all AWS resources that were created by CLI.
 
-## Other utility functions
+## Utility Commands
 
 `$ coldbrew show-config`
 - shows merged configs
@@ -61,7 +61,7 @@
 - flags:
   - `--docker-image={full-uri}`: image and tag
 
-## Configuration file
+## Configuration File
 
 ```yaml
 name: echo                          # default: use app directory name
