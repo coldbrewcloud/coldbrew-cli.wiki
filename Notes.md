@@ -50,7 +50,7 @@ load-balancer:
     healthy-limit: 5   # default: 5
     unhealthy-limit: 2 # default: 2
   
-env:
+env:     # environment variables that will be passed to running applications 
   key1: value1
   key2: value2
 
