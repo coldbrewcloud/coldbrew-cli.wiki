@@ -3,12 +3,12 @@
 `$ coldbrew {command} [flags...]`
 
 ## Global Flags
-- `--config={config_file}` (alias: `-C`)
-  - Specifies configuration file path (in either JSON or YAML format).
-  - default: `./coldbrew.conf` _(`coldbrew.conf` in the current working directory)_
 - `--app-dir={app_directory}` (alias: `-D`)
   - Specifies the target application directory.
   - default: `.` _(current working directory)_
+- `--config={config_file}` (alias: `-C`)
+  - Specifies configuration file path (in either JSON or YAML format).
+  - default: `coldbrew.conf` file in the application directory (specified by `--app-dir` flag)
 - `--aws-region={region}`: AWS region (default: `$AWS_REGION` or `us-west-2`)
 - `--aws-access-key={access_key}`: AWS access token (default: `$AWS_ACCESS_KEY_ID`)
 - `--aws-secret-key={secret_key}`: AWS secret token (default: `$AWS_SECRET_ACCESS_KEY`)
