@@ -62,29 +62,29 @@ logging:
   type: default                     # currently available options: "none", "default" (CloudWatch Logs)
                                     # "coldbrew logs" command works only with "default" logging type
 
-load-balancer:
+load_balancer:
   name: lb1                         # will be used as ELB load balancer and target group name
   https: no                         # current version does not support HTTPS yet
   port: 80                          # default: 80 for HTTP, 443 for HTTPS
-  health-check:
+  health_check:
     interval: 30s                   # default: 30s
     path: "/ping"                   # default: /
     status: "200-299"               # default: 200-299
     timeout: 5s                     # default: 5s
-    healthy-limit: 5                # default: 5
-    unhealthy-limit: 2              # default: 2
+    healthy_limit: 5                # default: 5
+    unhealthy_limit: 2              # default: 2
 
 aws:
   vpc: vpc-123456789                # default: auto-detect account default VPC
-  cluster-name: cluster1            # ECS cluster name; default: "coldbrew"
-  service-role: role1               # ECS service role (IAM) name; default: "coldbrew-service-role"
-  ecr-namespace: myapps             # default:"coldbrew"
-  conainer-instances:
-    security-group: sg-123456789    # default: new SG created with proper LB incounds
+  cluster_name: cluster1            # ECS cluster name; default: "coldbrew"
+  service_role: role1               # ECS service role (IAM) name; default: "coldbrew-service-role"
+  ecr_namespace: myapps             # default:"coldbrew"
+  container_instances:
+    security_group: sg-123456789    # default: new SG created with proper LB incounds
                                     # if specified, a new inbound rule (from LB) will be added if needed
-    image-id: ami-123456789         # default: auto-discover default coldbrew image in each region
+    image_id: ami-123456789         # default: auto-discover default coldbrew image in each region
     keypair: key1                   # default: no key assigned to instances (= no direct SSH access)
-    instance-type: t2.micro         # default: t2.micro
+    instance_type: t2.micro         # default: t2.micro
 
 docker:
   bin: "/usr/local/bin/docker"      # default: "docker"
