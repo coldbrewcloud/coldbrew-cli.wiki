@@ -9,6 +9,9 @@
 - `--app-dir={app_directory}` (alias: `-D`)
   - Specifies the target application directory.
   - default: `.` _(current working directory)_
+- `--aws-region={region}`: AWS region (default: `$AWS_REGION` or `us-west-2`)
+- `--aws-access-key={access_key}`: AWS access token (default: `$AWS_ACCESS_KEY_ID`)
+- `--aws-secret-key={secret_key}`: AWS secret token (default: `$AWS_SECRET_ACCESS_KEY`)
 - `--verbose`: enable verbose logging
 - `--help` or `--help-long`: show help
 - `--version`: show CLI version
