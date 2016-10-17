@@ -7,6 +7,7 @@
 `$ coldbrew deploy`
 - build docker image and deploy to target environment
 - flags:
+  - `--tag`: ECR image tag; default: `latest`
   - `--docker-image={docker-image-full-uri}`: skip build step and use specified local docker image
   - `--cpu=1.0`
   - `--memory=100m`
@@ -46,6 +47,7 @@
 Minimum:
 ```yaml
 name: echo       # default: use app directory name
+port: 8080       # default: EXPOSE value in Dockerfile, or 80 if not found
 
 resources:
   cpu: 1.0       # default: 0.5
@@ -55,6 +57,10 @@ resources:
 env:     # environment variables that will be passed to running applications 
   key1: value1
   key2: value2
+
+logging:
+  type: default  # currently available options: "none", "default" (CloudWatch Logs)
+                 # "coldbrew logs" command works only with "default" logging type
 
 load-balancer:
   name: lb1      # will be used as ELB load balancer and target group name
@@ -71,6 +77,7 @@ load-balancer:
 aws:
   vpc: vpc-123456789     # default: auto-detect account default VPC
   cluster-name: cluster1 # ECS cluster name; default: "coldbrew"
+  service-role: role1    # ECS service role (IAM) name; default: "coldbrew-service-role"
   ecr-namespace: myapps  # default:"coldbrew"
   instances:
     security-group: sg-123456789  # default: new SG created with proper LB incounds
@@ -78,4 +85,7 @@ aws:
     image-id: ami-123456789       # default: auto-discover default coldbrew image in each region
     keypair: key1                 # default: no key assigned to instances (= no direct SSH access)
     instance-type: t2.micro       # default: t2.micro
+
+docker:
+  bin: "/usr/local/bin/docker"    # default: "docker"
 ```
