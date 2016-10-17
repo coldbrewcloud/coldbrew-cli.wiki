@@ -19,44 +19,49 @@
 
 ## Other utility functions
 
+`$ coldbrew show-config`
+- shows merged configs
+
 `$ coldbrew create-key {keypair-name}`
 - creates a new key-pair
+
 `$ coldbrew ecs-logs`
 - view ECS event logs
 
-## Configuration File
+## Configuration file
 
+Minimum:
 ```yaml
 app:
-  name: echo  # default: app directory name
-  ping-path: /ping  # health check URL path (should return status 200-299)
-  cpu: 1.0
-  memory: 200M
-  units: 4
+  name: echo     # default: app directory name
+  cpu: 1.0       # default: 0.5
+  memory: 200M   # default: 500M
+  units: 4       # default: 1
 
 load-balancer:
-  name: lb1 # will be used as ELB load balancer and target group name
-  https: no
-  port: 80  # default: 80 for HTTP, 443 for HTTPS
+  name: lb1      # will be used as ELB load balancer and target group name
+  https: no      # current version does not support HTTPS yet
+  port: 80       # default: 80 for HTTP, 443 for HTTPS
   health-check:
-    interval: 30s
-    path: "/ping"
-    status: "200-299"
-    timeout: 5s
-    healthy-limit: 5
-    unhealthy-limit: 2 
+    interval: 30s      # default: 30s
+    path: "/ping"      # default: /
+    status: "200-299"  # default: 200-299
+    timeout: 5s        # default: 5s
+    healthy-limit: 5   # default: 5
+    unhealthy-limit: 2 # default: 2
   
 env:
   key1: value1
   key2: value2
 
 aws:
-  vpc: vpc-123456789
-  cluster-name: cluster1   # ECS cluster name; default: "coldbrew"
-  ecr-namespace: myapps  # default:"coldbrew"   
+  vpc: vpc-123456789     # default: auto-detect account default VPC
+  cluster-name: cluster1 # ECS cluster name; default: "coldbrew"
+  ecr-namespace: myapps  # default:"coldbrew"
   instances:
-    security-group: sg-123456789  # optional; a new inbound rule (from LB) will be added if needed
-    image-id: ami-123456789  # default: auto-discover default image IDs per region
-    keypair: key1
-    instance-type: t2.micro
+    security-group: sg-123456789  # default: new SG created with proper LB incounds
+                                  # if specified, a new inbound rule (from LB) will be added if needed
+    image-id: ami-123456789       # default: auto-discover default coldbrew image in each region
+    keypair: key1                 # default: no key assigned to instances (= no direct SSH access)
+    instance-type: t2.micro       # default: t2.micro
 ```
