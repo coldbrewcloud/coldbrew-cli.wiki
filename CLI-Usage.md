@@ -9,6 +9,7 @@
 - `--app-dir={app_directory}` (alias: `-D`)
   - Specifies the target application directory.
   - default: `.` _(current working directory)_
+- `--verbose`: enable verbose logging
 - `--help` or `--help-long`: show help
 - `--version`: show CLI version
 
