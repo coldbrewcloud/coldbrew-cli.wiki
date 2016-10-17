@@ -4,8 +4,13 @@
 - (if not exists) creates config file with default setups (default config file name: `coldbrew.yaml`)
 - creates all required AWS resources based on config file
 
-`$ coldbrew deploy [run-time-override-options]`
-- deploy new version of app
+`$ coldbrew deploy`
+- build docker image and deploy to target environment
+- flags:
+  - `--docker-image={docker-image-full-uri}`: skip build step and use specified local docker image
+  - `--cpu=1.0`
+  - `--memory=100m`
+  - `--units=4`
 
 `$ coldbrew status`
 - see running status
@@ -30,6 +35,12 @@
 `$ coldbrew ecs-logs`
 - view ECS event logs
 
+`$ coldbrew build`
+- build docker image
+- `deploy` command does include this step by default
+- flags:
+  - `--docker-image={full-uri}`: image and tag
+
 ## Configuration file
 
 Minimum:
@@ -40,6 +51,10 @@ resources:
   cpu: 1.0       # default: 0.5
   memory: 200M   # default: 500M
   units: 4       # default: 1
+
+env:     # environment variables that will be passed to running applications 
+  key1: value1
+  key2: value2
 
 load-balancer:
   name: lb1      # will be used as ELB load balancer and target group name
@@ -52,10 +67,6 @@ load-balancer:
     timeout: 5s        # default: 5s
     healthy-limit: 5   # default: 5
     unhealthy-limit: 2 # default: 2
-  
-env:     # environment variables that will be passed to running applications 
-  key1: value1
-  key2: value2
 
 aws:
   vpc: vpc-123456789     # default: auto-detect account default VPC
