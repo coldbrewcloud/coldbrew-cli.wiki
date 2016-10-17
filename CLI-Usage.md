@@ -1,8 +1,24 @@
+# CLI Usage
+
+`$ coldbrew {command} [flags...]`
+
+## Global Flags
+- `--config={config_file}` (alias: `-C`)
+  - Specifies configuration file path (in either JSON or YAML format).
+  - default: `./coldbrew.conf` _(`coldbrew.conf` in the current working directory)_
+- `--app-dir={app_directory}` (alias: `-D`)
+  - Specifies the target application directory.
+  - default: `.` _(current working directory)_
+- `--help` or `--help-long`: show help
+- `--version`: show CLI version
+
 ## Main functions
 
-`$ coldbrew setup -O {configfile}`
-- (if not exists) creates config file with default setups (default config file name: `coldbrew.conf`)
-- creates all required AWS resources based on config file
+`$ coldbrew init`
+- Creates a configuration file with auto-default values.
+
+`$ coldbrew apply`
+- Creates/updates/deletes AWS resources to build the deployment environment as defined in the configuration file.
 
 `$ coldbrew deploy`
 - build docker image and deploy to target environment
@@ -20,11 +36,13 @@
 `$ coldbrew set-capacity {N}`
 - increase/decrease number of container instances in the target ECS cluster
 
-`$ coldbrew logs -f`
-- see application logs
+`$ coldbrew logs`
+- Shows standard/error outputs from all running apps.
+- Flags
+  - `--follow` (alias `-f`): show new outputs continuously
 
 `$ coldbrew destroy`
-- delete all AWS resources created by the tool
+- Deletes all AWS resources that were created by CLI.
 
 ## Other utility functions
 
