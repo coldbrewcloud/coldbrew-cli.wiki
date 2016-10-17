@@ -44,7 +44,6 @@
 
 ## Configuration file
 
-Minimum:
 ```yaml
 name: echo       # default: use app directory name
 port: 8080       # default: EXPOSE value in Dockerfile, or 80 if not found
