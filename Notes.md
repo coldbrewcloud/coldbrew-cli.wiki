@@ -12,6 +12,7 @@
   - `--cpu=1.0`
   - `--memory=100m`
   - `--units=4`
+  - `--env KEY=value`
 
 `$ coldbrew status`
 - see running status
