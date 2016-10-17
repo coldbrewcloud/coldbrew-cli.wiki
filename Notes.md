@@ -12,7 +12,7 @@
 - increase/decrease number of container instances in the target ECS cluster
 
 `$ coldbrew destroy`
-
+- delete all AWS resources created by the tool
 
 ## Other utility functions
 
