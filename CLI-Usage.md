@@ -14,13 +14,13 @@
 
 ## Main Commands
 
-`$ coldbrew init`
+### `$ coldbrew init` or `$ coldbrew create`
 - Creates a configuration file with auto-default values.
 
-`$ coldbrew apply`
+### `$ coldbrew apply`
 - Creates/updates/deletes AWS resources to build the deployment environment as defined in the configuration file.
 
-`$ coldbrew deploy`
+### `$ coldbrew deploy`
 - build docker image and deploy to target environment
 - flags:
   - `--tag`: ECR image tag; default: `latest`
@@ -30,29 +30,29 @@
   - `--units=4`
   - `--env KEY=value`
 
-`$ coldbrew status`
+### `$ coldbrew status`
 - see running status
 
-`$ coldbrew set-capacity {N}`
+### `$ coldbrew set-capacity {N}`
 - increase/decrease number of container instances in the target ECS cluster
 
-`$ coldbrew logs`
+### `$ coldbrew logs`
 - Shows standard/error outputs from all running apps.
 - Flags
   - `--follow` (alias `-f`): show new outputs continuously
 
-`$ coldbrew destroy`
+### `$ coldbrew destroy`
 - Deletes all AWS resources that were created by CLI.
 
 ## Utility Commands
 
-`$ coldbrew show-config`
+### `$ coldbrew show-config`
 - shows merged configs
 
-`$ coldbrew create-key {keypair-name}`
+### `$ coldbrew create-key {keypair-name}`
 - creates a new key-pair
 
-`$ coldbrew ecs-logs`
+### `$ coldbrew ecs-logs`
 - view ECS event logs
 
 `$ coldbrew build`
