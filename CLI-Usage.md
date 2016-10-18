@@ -128,9 +128,9 @@ Deleting ECS Cluster [cluster1]... DONE
 ## Configuration File
 
 ```yaml
-name: echo                          # default: use app directory name
-port: 8080                          # default: EXPOSE value in Dockerfile, or 80 if not found
+name: app1                          # default: use app directory name
 cluster: cluster1                   # default: cluster1
+port: 8080                          # default: EXPOSE value in Dockerfile, or 80 if not found
 cpu: 1.0                            # default: 0.5
 memory: 200M                        # default: 500M
 units: 4                            # default: 1
@@ -138,10 +138,6 @@ units: 4                            # default: 1
 env:                                # environment variables that will be passed to running applications
   key1: value1
   key2: value2
-
-logging:
-  type: default                     # currently available options: "none", "default" (CloudWatch Logs)
-                                    # "coldbrew logs" command works only with "default" logging type
 
 load_balancer:
   name: lb1                         # will be used as ELB load balancer and target group name
