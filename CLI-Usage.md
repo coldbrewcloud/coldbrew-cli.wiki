@@ -20,20 +20,17 @@
 
 ## Main Commands
 
-### `$ coldbrew deploy`
-
-
 ### `$ coldbrew init` or `$ coldbrew create`
 - Creates a configuration file with auto-default values.
 
-### `$ coldbrew apply`
-- Creates/updates/deletes AWS resources to build the deployment environment as defined in the configuration file.
-- Flags:
-  - `--initial-capacity={num_instances}`: set the initial number of container instances in the cluster
+```bash
+$ coldbrew init
+Creating configuration file [coldbrew.conf].... DONE
+```
 
 ### `$ coldbrew deploy`
-- build docker image and deploy to target environment
-- flags:
+- Prepares docker image and deploys to the cluster
+- Flags:
   - `--tag`: ECR image tag; default: `latest`
   - `--docker-image={docker-image-full-uri}`: skip build step and use specified local docker image
   - `--cpu=1.0`
@@ -41,19 +38,32 @@
   - `--units=4`
   - `--env KEY=value`
 
+```bash
+Building Docker image [865092420289.dkr.ecr.us-west-2.amazonaws.com/coldbrew/app1:latest]...
+ > ...
+ > ...
+ > ...
+Pushing Docker image [865092420289.dkr.ecr.us-west-2.amazonaws.com/coldbrew/app1:latest]...
+ > ...
+ > ...
+ > ...
+Updating ECS task definition [coldbrew_taskdef_app1:49]... DONE
+Updating ECS service [coldbrew_service_app1]... DONE 
+```
+
 ### `$ coldbrew status`
 - Shows status of all clusters and their running apps
 
-### `$ coldbrew set-capacity {N}`
-- increase/decrease number of container instances in the target ECS cluster
+```bash
+$ coldbrew status
+Gathering status for [app1]... DONE
+...
+```
 
 ### `$ coldbrew logs`
 - Shows standard/error outputs from all running apps.
 - Flags
   - `--follow` (alias `-f`): show new outputs continuously
-
-### `$ coldbrew destroy`
-- Deletes all AWS resources that were created by CLI.
 
 ## Cluster Management
 
@@ -61,7 +71,7 @@
 - Creates a new cluster.
 - Flags:
   - `--instance-type={ec2_instance_type}`: default `t2.micro`
-  - `--initial_capacity={num_instances}`: default `1`
+  - `--initial-capacity={num_instances}`: default `1`
   - `--keypair={keypair_name}`: default no keypair assigned to instances
 ```bash
 $ coldbrew cluster-create cluster1
@@ -121,11 +131,9 @@ Deleting ECS Cluster [cluster1]... DONE
 name: echo                          # default: use app directory name
 port: 8080                          # default: EXPOSE value in Dockerfile, or 80 if not found
 cluster: cluster1                   # default: cluster1
-
-resources:
-  cpu: 1.0                          # default: 0.5
-  memory: 200M                      # default: 500M
-  units: 4                          # default: 1
+cpu: 1.0                            # default: 0.5
+memory: 200M                        # default: 500M
+units: 4                            # default: 1
 
 env:                                # environment variables that will be passed to running applications
   key1: value1
