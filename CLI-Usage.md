@@ -73,6 +73,7 @@ Gathering status for [app1]... DONE
   - `--instance-type={ec2_instance_type}`: default `t2.micro`
   - `--initial-capacity={num_instances}`: default `1`
   - `--keypair={keypair_name}`: default no keypair assigned to instances
+  - `--vpc={vpc_id}`: VPC ID; default to use account default VPC
 ```bash
 $ coldbrew cluster-create cluster1
 Creating Launch Configuration [coldbrew_cluster1_lc]... DONE
