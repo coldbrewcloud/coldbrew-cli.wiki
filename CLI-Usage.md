@@ -23,6 +23,8 @@
 
 ### `$ coldbrew apply`
 - Creates/updates/deletes AWS resources to build the deployment environment as defined in the configuration file.
+- Flags:
+  - `--initial-capacity={num_instances}`: set the initial number of container instances in the cluster
 
 ### `$ coldbrew deploy`
 - build docker image and deploy to target environment
