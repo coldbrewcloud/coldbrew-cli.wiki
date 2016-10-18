@@ -6,7 +6,9 @@
 - `--app-dir={app_directory}` (alias: `-D`)
   - Specifies the target application directory.
   - default: `.` _(current working directory)_
-- `--config={config_file}` (alias: `-C`)
+- `--cluster={cluster_name}` (alias: `-c`)
+  - Specifies the cluster name
+- `--config={config_file}` (alias: `-f`)
   - Specifies configuration file path (in either JSON or YAML format).
   - default: `coldbrew.conf` file in the application directory (specified by `--app-dir` flag)
 - `--aws-region={region}`: AWS region (default: `$AWS_REGION` or `us-west-2`)
@@ -17,6 +19,9 @@
 - `--version`: show CLI version
 
 ## Main Commands
+
+### `$ coldbrew deploy`
+
 
 ### `$ coldbrew init` or `$ coldbrew create`
 - Creates a configuration file with auto-default values.
@@ -37,7 +42,7 @@
   - `--env KEY=value`
 
 ### `$ coldbrew status`
-- see running status
+- Shows status of all clusters and their running apps
 
 ### `$ coldbrew set-capacity {N}`
 - increase/decrease number of container instances in the target ECS cluster
@@ -49,6 +54,49 @@
 
 ### `$ coldbrew destroy`
 - Deletes all AWS resources that were created by CLI.
+
+## Cluster Management
+
+### `$ coldbrew cluster-create {cluster_name}`
+- Creates a new cluster.
+- Flags:
+  - `--instance-type={ec2_instance_type}`: default `t2.micro`
+  - `--initial_capacity={num_instances}`: default `1`
+  - `--keypair={keypair_name}`: default no keypair assigned to instances
+```bash
+$ coldbrew cluster-create cluster1
+Creating Launch Configuration [coldbrew_cluster1_lc]... DONE
+Creating Auto Scaling Group [coldbrew_cluster1_asg]... DONE
+Creating ECS cluster [coldbrew_cluster1]... DONE
+Scaling Auto Scaling Group [coldbrew_cluster1_asg] up to [1]... DONE
+```
+
+### `$ coldbrew cluster-status {cluster_name}`
+```bash
+$ coldbrew cluster-status cluster1
+cluster1:
+  image_id: ami-19383848
+  instance_type: t2.micro
+  num_instances: 5
+  instances:
+  - i-0436e65df320c5c39: APPS 2 | CPU 1.0/2.0 | MEM 1024M/4096M
+  - i-0436e65df320c5c39: APPS 4 | CPU 0.74/2.0 | MEM 512M/4096M
+```
+
+### `$ coldbrew cluster-capacity {cluster_name} {capacity}`
+```bash
+$ coldbrew cluster-capacity cluster1 4
+Scaling Auto Scaling Group [coldbrew_cluster1_asg] to [4]... DONE
+```
+
+### `$ coldbrew cluster-delete {cluster_name}`
+```bash
+$ coldbrew cluster-delete cluster1
+Scaling Auto Scaling Group [asg1] down to 0... DONE
+Deleting Auto Scaling Group [asg1]... DONE
+Deleting Launch Configuration [lc1]... DONE
+Deleting ECS Cluster [cluster1]... DONE
+```
 
 ## Utility Commands
 
@@ -72,6 +120,7 @@
 ```yaml
 name: echo                          # default: use app directory name
 port: 8080                          # default: EXPOSE value in Dockerfile, or 80 if not found
+cluster: cluster1                   # default: cluster1
 
 resources:
   cpu: 1.0                          # default: 0.5
@@ -100,15 +149,6 @@ load_balancer:
 
 aws:
   vpc: vpc-123456789                # default: auto-detect account default VPC
-  cluster_name: cluster1            # ECS cluster name; default: "coldbrew"
-  service_role: role1               # ECS service role (IAM) name; default: "coldbrew-service-role"
-  ecr_namespace: myapps             # default:"coldbrew"
-  container_instances:
-    security_group: sg-123456789    # default: new SG created with proper LB incounds
-                                    # if specified, a new inbound rule (from LB) will be added if needed
-    image_id: ami-123456789         # default: auto-discover default coldbrew image in each region
-    keypair: key1                   # default: no key assigned to instances (= no direct SSH access)
-    instance_type: t2.micro         # default: t2.micro
 
 docker:
   bin: "/usr/local/bin/docker"      # default: "docker"
