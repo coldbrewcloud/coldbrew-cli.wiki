@@ -1,0 +1,1 @@
+Target cluster was not found in your AWS account/region/VPC. You can check the status of the cluster using `cluster-status` command. You can create the cluster using `cluster-create` command.
