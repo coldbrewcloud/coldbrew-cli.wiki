@@ -68,46 +68,26 @@ Gathering status for [app1]... DONE
 ## Cluster Management
 
 ### `$ coldbrew cluster-create {cluster_name}`
-- Creates a new cluster.
+- Creates and configures AWS resource to set up new cluster
 - Flags:
-  - `--instance-type={ec2_instance_type}`: default `t2.micro`
-  - `--initial-capacity={num_instances}`: default `1`
-  - `--keypair={keypair_name}`: default no keypair assigned to instances
+  - `--key={keypair_name}`: default no keypair assigned to instances
   - `--vpc={vpc_id}`: VPC ID; default to use account default VPC
-```bash
-$ coldbrew cluster-create cluster1
-Creating Launch Configuration [coldbrew_cluster1_lc]... DONE
-Creating Auto Scaling Group [coldbrew_cluster1_asg]... DONE
-Creating ECS cluster [coldbrew_cluster1]... DONE
-Scaling Auto Scaling Group [coldbrew_cluster1_asg] up to [1]... DONE
-```
+  - `--instance-type={ec2_instance_type}`: default `t2.micro`
+  - `--instance-count={num_instances}`: default `1`
+  - `--instance-profile={profile_name}`: IAM Instance Profile name for container instances
+  - `--force`: create all resources without confirm; default `false`
 
 ### `$ coldbrew cluster-status {cluster_name}`
-```bash
-$ coldbrew cluster-status cluster1
-cluster1:
-  image_id: ami-19383848
-  instance_type: t2.micro
-  num_instances: 5
-  instances:
-  - i-0436e65df320c5c39: APPS 2 | CPU 1.0/2.0 | MEM 1024M/4096M
-  - i-0436e65df320c5c39: APPS 4 | CPU 0.74/2.0 | MEM 512M/4096M
-```
-
-### `$ coldbrew cluster-capacity {cluster_name} {capacity}`
-```bash
-$ coldbrew cluster-capacity cluster1 4
-Scaling Auto Scaling Group [coldbrew_cluster1_asg] to [4]... DONE
-```
+- Shows the current cluster status
+- Flags:
+  - `--vpc={vpc_id}`: VPC ID; default to use account default VPC
 
 ### `$ coldbrew cluster-delete {cluster_name}`
-```bash
-$ coldbrew cluster-delete cluster1
-Scaling Auto Scaling Group [asg1] down to 0... DONE
-Deleting Auto Scaling Group [asg1]... DONE
-Deleting Launch Configuration [lc1]... DONE
-Deleting ECS Cluster [cluster1]... DONE
-```
+- Deletes AWS resource to clean up cluster
+- Flags:
+  - `--vpc={vpc_id}`: VPC ID; default to use account default VPC
+  - `--force`: delete all resource without confirm; default `false`
+  - `--continue`: continue deleting on error; default `false`
 
 ## Utility Commands
 
