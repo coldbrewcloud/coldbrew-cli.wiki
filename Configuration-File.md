@@ -35,3 +35,11 @@ aws:
 docker:
   bin: "/usr/local/bin/docker"   
 ```
+
+## Main Attributes
+
+### name
+Name of your application.
+
+### port
+TCP port your application is exposing. If your application does not expose any ports, specify `0`.
