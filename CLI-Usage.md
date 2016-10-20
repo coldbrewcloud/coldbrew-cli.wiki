@@ -5,15 +5,20 @@
 ## Global Flags
 - `--app-dir={app_directory}` (alias: `-D`)
   - Specifies the target application directory.
+  - This must be either an absolute path or a relative path to the current working directory.
   - default: `.` _(current working directory)_
-- `--cluster={cluster_name}` (alias: `-c`)
-  - Specifies the cluster name
 - `--config={config_file}` (alias: `-f`)
-  - Specifies configuration file path (in either JSON or YAML format).
-  - default: `coldbrew.conf` file in the application directory (specified by `--app-dir` flag)
+  - Configuration file. This must be either an absolute path or a relative path to the application directory (`--app-dir`)
+  - default: `"coldbrew.conf"` file in the application directory (specified by `--app-dir` flag)
+- `--config-format={format}`
+  - Configuration file format: `"yaml"` or `"json"`
+  - default: `"yaml"`
 - `--aws-region={region}`: AWS region (default: `$AWS_REGION` or `us-west-2`)
 - `--aws-access-key={access_key}`: AWS access token (default: `$AWS_ACCESS_KEY_ID`)
 - `--aws-secret-key={secret_key}`: AWS secret token (default: `$AWS_SECRET_ACCESS_KEY`)
+- `--aws-vpc={vpc_id}`
+  - AWS VPC ID
+  - default: 1) `$AWS_VPC` or 2) [default VPC](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/default-vpc.html) for the AWS account
 - `--verbose`: enable verbose logging
 - `--help` or `--help-long`: show help
 - `--version`: show CLI version
