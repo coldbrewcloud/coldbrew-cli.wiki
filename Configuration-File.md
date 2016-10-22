@@ -14,10 +14,9 @@ logging:
   type: default                     
 
 load_balancer:
-  name: lb1                         
+  enabled: true                      
   https: no                         
   port: 80                          
-  security_group: sg-123456789
                                     
   health_check:
     interval: 30s                   
@@ -30,6 +29,7 @@ load_balancer:
 aws:
   elb_lb_name: echo_lb
   elb_target_name: echo_target
+  elb_security_group: sg-123456789
   ecr_namespace: myapps
 
 docker:
@@ -43,3 +43,11 @@ Name of your application.
 
 ### port
 TCP port your application is exposing. If your application does not expose any ports, specify `0`.
+
+## AWS
+
+### elb_lb_name
+
+- If you want to use an existing ELB load balancer for your app, specify the name of the load balancer here.
+- Otherwise, a default ELB load balancer will be created/updated automatically.
+- Note: If you use an existing ELB Load Balancer, `delete` command will not delete it.
