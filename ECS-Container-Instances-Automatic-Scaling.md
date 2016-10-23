@@ -1,0 +1,13 @@
+## Scaling In
+
+E.g. need to remove container instance C1 which is running tasks for S1 and S2.
+- Deregister C1 from ECS cluster (use --force option to keep tasks running)
+- Tasks for S1 and S2 are still running in C1, but, ECS cluster will try to start tasks for S1 and S2 in other container instances.
+- Once services S1 and S2 become stable status (desired tasks == running tasks), stop all tasks in C1.
+Detach C1 from auto scaling group (use --should-decrement-desired-capacity)
+- Terminate C1. For multiple container instances, simply repeat these steps for each instances.
+
+## Scaling Out
+
+E.g. need to add N container instances.
+- Increment desired capacity of auto scaling group by N.
