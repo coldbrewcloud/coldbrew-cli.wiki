@@ -46,8 +46,17 @@ TCP port your application is exposing. If your application does not expose any p
 
 ## AWS
 
-### elb_lb_name
+### elb_name
 
-- If you want to use an existing ELB load balancer for your app, specify the name of the load balancer here.
-- Otherwise, a default ELB load balancer will be created/updated automatically.
-- Note: If you use an existing ELB Load Balancer, `delete` command will not delete it.
+- default: `"{application-name}-elb"`
+- If no ELB Load Balancer found with this name, CLI will create and configure a new one.
+
+### elb_target_group_name
+
+- default: `"{application-name}-elb-tg"`
+- If no ELB Target Group found with this name, CLI will create and configure a new one.
+
+### elb_security_group_name
+
+- default: `"{application-name}-elb-sg"`
+- If no EC2 Security Group found with this name, CLI will create and configure a new one.
