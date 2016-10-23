@@ -17,7 +17,7 @@ _In the future, we might implement to separate service-level changes (e.g. `.uni
 - `.cpu`
 - `.memory`
 - `.env`
-- `.aws.ecr_repo_name`
+- `.aws.ecr_repo_name` _(CLI will NOT delete old ECR Repository.)_
 
 ## Ignored Changes
 
