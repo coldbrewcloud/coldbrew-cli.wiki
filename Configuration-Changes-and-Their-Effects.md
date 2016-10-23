@@ -4,7 +4,6 @@ This is what happens when you `deploy` with some changes in your configuration f
 
 These changes will require some updates in ELB Load Balancer and/or ELB Target Group. There will be no effects on the running tasks/services.
 
-Applicable to:
 - `.load_balancer.health_check.*`
 
 ## Service- or Task-Level Changes
@@ -13,7 +12,6 @@ These configuration changes require ECS Services and/or ECS Task Definitions. A 
 
 _In the future, we might implement to separate service-level changes (e.g. `.units`) so it does not create new ECS Task Definition revision._
 
-Applicable to:
 - `.units`
 - `.port`
 - `.cpu`
@@ -27,7 +25,6 @@ Some configuration changes will be simply ignored after the initial `deploy`. Te
 
 If you want to change these configurations, you will have to `delete` and re-`deploy` your app.
 
-Applicable to:
 - `.load_balancer.enabled`
 - `.load_balancer.https`
 - `.load_balancer.port`
@@ -41,13 +38,17 @@ If you `deploy` with different app name (`.name`) and/or cluster name (`.cluster
 
 It's **highly recommended** to `delete` the app using the old configuration before you make this change. Otherwise, you will have to delete all AWS resources created for old app configuration manually. CLI will NOT delete the old resources when you `deploy` with new app name or cluster name.
 
-Applicable to:
 - `.name`
 - `.cluster`
 
 ## Global Changes
 
 All apps and clusters managed by CLI are specific to your AWS account/region/VPC. Therefore, if you change your AWS access/secret keys, region, or VPC IDs, you will be starting from a completely different environment. You may have to start from creating cluster(s). CLI will NOT delete anything in the old environment (account/region/VPC).
+
+- `--aws-access-key`/`$AWS_ACCESS_KEY_ID`
+- `--aws-secret-key`/`$AWS_SECRET_ACCESS_KEY`
+- `--aws-region`/`$AWS_REGION`
+- `--aws-vpc`/`$AWS_VPC`
 
 ## Other Changes
 
