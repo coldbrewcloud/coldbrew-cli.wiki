@@ -10,7 +10,9 @@ An app is identified by its name and it has to be unique in the cluster.
 
 ## Clusters
 
-A cluster is a set of configurations and AWS resources. A cluster can have multiple applications running. Applications running in the same cluster will share some of configurations and AWS resources (e.g. EC2 Container Instances in ECS Cluster), but, still each application is isolated as they're running inside Docker containers respectively. 
+A cluster is a set of configurations and AWS resources. A cluster can have multiple applications running. Applications running in the same cluster will share some of configurations and AWS resources (e.g. EC2 Container Instances in ECS Cluster), but, the isolation level between applications are still pretty good because they're running inside Docker containers.
 
 A cluster is identified by its name, and, it must be unique in your AWS account and region.
+
+_In the future, applications in the same cluster might be able to connect or share resources between them._
 
