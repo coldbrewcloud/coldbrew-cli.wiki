@@ -1,3 +1,4 @@
+## Configuration
 ```yaml
 name: echo
 cluster: cluster1
@@ -5,13 +6,6 @@ port: 8080
 cpu: 1.0
 memory: 200m
 units: 4
-
-env:                                
-  key1: value1
-  key2: value2
-
-logging:
-  type: default                     
 
 load_balancer:
   enabled: true                      
@@ -22,9 +16,9 @@ load_balancer:
     interval: 30s                   
     path: "/ping"                   
     status: "200-299"               
-    timeout: 5s                     
+    timeout: 10s
     healthy_limit: 5
-    unhealthy_limit: 2
+    unhealthy_limit: 5
 
 aws:
   elb_name: echo_elb
@@ -33,7 +27,7 @@ aws:
   ecr_namespace: coldbrew/echo
 
 docker:
-  bin: "/usr/local/bin/docker"   
+  bin: docker
 ```
 
 ## Main Attributes
