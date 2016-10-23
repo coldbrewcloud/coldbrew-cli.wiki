@@ -2,7 +2,7 @@ This is what happens when you `deploy` with some changes in your configuration f
 
 ## Load Balancer Changes
 
-These changes will require some updates in ELB Load Balancer and/or ELB Target Group. There will be no effects on the running tasks/services.
+These changes will require some updates in ELB Load Balancer and/or ELB Target Group. There will be no effects on the running tasks/services. 
 
 - `.load_balancer.health_check.*`
 
