@@ -8,9 +8,11 @@ _In the future, we might implement to separate service-level changes (e.g. `.uni
 
 Applicable to:
 - `.units`
+- `.port`
 - `.cpu`
 - `.memory`
 - `.env`
+- `.aws.ecr_repo_name`
 
 ## App Name and Cluster Name
 
@@ -18,9 +20,28 @@ If you `deploy` with different app name (`.name`) and/or cluster name (`.cluster
 
 It's **highly recommended** to `delete` the app using the old configuration before you make this change. Otherwise, you will have to delete all AWS resources created for old app configuration manually. CLI will NOT delete the old resources when you `deploy` with new app name or cluster name.
 
+Applicable to:
+- `.name`
+- `.cluster`
+
 ## Load Balancer Changes
 
+Applicable to:
+- `.load_balancer`
 
+## Ignored Changes
+
+Some configuration changes will be simply ignored after the initial `deploy`. Technically, the initial `deploy` run creates a new ECS Service, and, the later `deploy`s are simply updating the same ECS Service. And for that reason, some changes are difficult to apply without recreating resources.
+
+If you want to change these configurations, you will have to `delete` and re-`deploy` your app.
+
+Applicable to:
+- `.load_balancer.enabled`
+- `.load_balancer.https`
+- `.load_balancer.port`
+- `.aws.elb_name`
+- `.aws.elb_target_group_name`
+- `.aws.elb_security_group_name`
 
 ## Global Changes
 
