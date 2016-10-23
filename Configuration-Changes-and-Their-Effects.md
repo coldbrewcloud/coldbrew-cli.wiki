@@ -1,5 +1,12 @@
 This is what happens when you `deploy` with some changes in your configuration file/flags.
 
+## Load Balancer Changes
+
+These changes will require some updates in ELB Load Balancer and/or ELB Target Group. There will be no effects on the running tasks/services.
+
+Applicable to:
+- `.load_balancer`
+
 ## Service- or Task-Level Changes
 
 These configuration changes require ECS Services and/or ECS Task Definitions. A new ECS Task Definition revision will be created and the ECS Service will also be updated accordingly.
@@ -14,21 +21,6 @@ Applicable to:
 - `.env`
 - `.aws.ecr_repo_name`
 
-## App Name and Cluster Name
-
-If you `deploy` with different app name (`.name`) and/or cluster name (`.cluster`), basically you are starting a new application (in a new cluster if you changed the cluster name as well). 
-
-It's **highly recommended** to `delete` the app using the old configuration before you make this change. Otherwise, you will have to delete all AWS resources created for old app configuration manually. CLI will NOT delete the old resources when you `deploy` with new app name or cluster name.
-
-Applicable to:
-- `.name`
-- `.cluster`
-
-## Load Balancer Changes
-
-Applicable to:
-- `.load_balancer`
-
 ## Ignored Changes
 
 Some configuration changes will be simply ignored after the initial `deploy`. Technically, the initial `deploy` run creates a new ECS Service, and, the later `deploy`s are simply updating the same ECS Service. And for that reason, some changes are difficult to apply without recreating resources.
@@ -42,6 +34,16 @@ Applicable to:
 - `.aws.elb_name`
 - `.aws.elb_target_group_name`
 - `.aws.elb_security_group_name`
+
+## App Name and Cluster Name
+
+If you `deploy` with different app name (`.name`) and/or cluster name (`.cluster`), basically you are starting a new application (in a new cluster if you changed the cluster name as well). 
+
+It's **highly recommended** to `delete` the app using the old configuration before you make this change. Otherwise, you will have to delete all AWS resources created for old app configuration manually. CLI will NOT delete the old resources when you `deploy` with new app name or cluster name.
+
+Applicable to:
+- `.name`
+- `.cluster`
 
 ## Global Changes
 
