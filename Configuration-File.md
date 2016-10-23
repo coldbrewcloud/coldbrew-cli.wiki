@@ -27,10 +27,10 @@ load_balancer:
     unhealthy_limit: 2
 
 aws:
-  elb_lb_name: echo_lb
-  elb_target_name: echo_target
-  elb_security_group: sg-123456789
-  ecr_namespace: myapps
+  elb_name: echo_elb
+  elb_target_group_name: echo_elb_tg
+  elb_security_group_name: echo_elb_sg
+  ecr_namespace: coldbrew/echo
 
 docker:
   bin: "/usr/local/bin/docker"   
