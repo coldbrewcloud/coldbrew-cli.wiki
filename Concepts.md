@@ -14,5 +14,5 @@ A cluster is a set of configurations and AWS resources. A cluster can have multi
 
 A cluster is identified by its name, and, it must be unique in your AWS account and region.
 
-_In the future, applications in the same cluster might be able to connect or share resources between them._
+_In the upcoming releases, applications in the same cluster might be able to connect or share resources between them._
 
