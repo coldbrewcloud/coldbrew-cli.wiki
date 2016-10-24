@@ -12,10 +12,10 @@ User defines criteria to determine when/how to scale the container instances in 
 
 ### Scaling In
 
-Current implementation simply set the desired capacity of auto scaling group to the target, and, it may cause some interruptions in running services.
+Current implementation simply set the desired capacity of auto scaling group to the target, and, it may cause reduced number of running tasks in some services. As long as ESC Cluster has sufficient capacity, they will recover soon, but, some services will have reduced number of tasks running until it fully recovers.
 
-But, ideally, better scaling in procedure should be implemented in the following steps:
-E.g. need to remove container instance C1 which is running tasks for S1 and S2.
+**Ideally, better scaling in procedure should be implemented in the following steps:**
+_(E.g. need to remove container instance C1 which is running tasks for S1 and S2.)_
 - Deregister C1 from ECS cluster (use **--force** option to keep tasks running)
 - Tasks for S1 and S2 are still running in C1, but, ECS cluster will try to start tasks for S1 and S2 in other container instances.
 - Once services S1 and S2 become stable status (desired tasks == running tasks), stop all tasks in C1.
