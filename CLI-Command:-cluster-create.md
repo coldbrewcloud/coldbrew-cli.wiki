@@ -4,8 +4,24 @@ _See [here](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Global-Flags)
 
 #### `--yes` / `-y`
 
-If you use this flag, **coldbrew-cli** will delete all AWS resources with no confirmation.
+If you use this flag, **coldbrew-cli** will create all AWS resources with no confirmation.
 
-#### `--continue`
+#### `--instance-type`
 
-If you use this flag, **coldbrew-cli** will continue to delete other AWS resources in case of errors.
+Specify [EC2 instance type](https://aws.amazon.com/ec2/instance-types/) of ECS Container Instances.
+
+- Default: `"t2.micro"`
+
+#### `--instance-count`
+
+Set the initial number of ECS Container Instances for your ECS Cluster.
+
+- Default: `1`
+
+#### `--key`
+
+Specify the name of key pair you want to assign to ECS Container Instances. If you don't specify this, **coldbrew-cli** will try to find the default key from your account, and, will confirm with you. 
+
+#### `--instance-profile`
+
+By default, **coldbrew-cli** will create a default IAM Instance Profile for the ECS Container Instances for you. But, if you want to use your own IAM Instance Profile, specify the name using this flag.
