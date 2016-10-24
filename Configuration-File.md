@@ -146,3 +146,7 @@ If no EC2 Security Group found with this name, CLI will create and configure a n
 ## Docker
 
 ### .docker.bin
+
+**coldbrew-cli** use `docker` executable to build and push Docker images. You can use this to specify your own docker executable (e.g. `"/usr/local/bin/docker"`)
+
+- Default: `docker`
