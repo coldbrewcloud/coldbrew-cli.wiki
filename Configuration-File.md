@@ -38,6 +38,14 @@ Name of your application.
 ### port
 TCP port your application is exposing. If your application does not expose any ports, specify `0`.
 
+### cpu
+
+....
+
+### memory
+
+....
+
 ## AWS
 
 ### elb_name
