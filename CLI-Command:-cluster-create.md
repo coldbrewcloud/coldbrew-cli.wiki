@@ -1,6 +1,6 @@
 ## Usage
 
-`$ coldbrew cluster-create <cluster-name> [flags]`
+`coldbrew cluster-create <cluster-name> [flags]`
 
 `cluster-create` command helps you create a new cluster.
 
