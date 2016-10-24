@@ -2,7 +2,7 @@
 
 `coldbrew cluster-delete <cluster-name> [flags]`
 
-`cluster-delete` command helps you clean up the cluster.
+`cluster-delete` command helps you clean up the cluster. **coldbrew-cli** will look into the current status, and, will delete all AWS resources.
 
 ## Flags
 
