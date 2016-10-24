@@ -13,7 +13,6 @@ These configuration changes require ECS Services and/or ECS Task Definitions. A 
 _In the future, we might implement to separate service-level changes (e.g. `.units`) so it does not create new ECS Task Definition revision._
 
 - `.units`
-- `.port`
 - `.cpu`
 - `.memory`
 - `.env`
@@ -25,6 +24,7 @@ Some configuration changes will be simply ignored after the initial `deploy`. Te
 
 If you want to change these configurations, you will have to `delete` and re-`deploy` your app.
 
+- `.port`
 - `.load_balancer.enabled`
 - `.load_balancer.https`
 - `.load_balancer.port`
