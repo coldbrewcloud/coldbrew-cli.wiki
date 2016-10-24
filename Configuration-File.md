@@ -36,66 +36,110 @@ docker:
 ## App Attributes
 
 ### .name
+
 Application name. Max 32 characters. Alphanumeric, underline, dash acceptable.
 
+- Default: _(application directory name)_
+
 ### .cluster
+
 Name of the cluster where your application will run. Max 32 characters. Alphanumeric, underline, dash acceptable.
 
+- Default: `"cluster1"`
+
 ### .port
-TCP port your application is exposing. If your application does not expose any ports, specify `0`.
+
+If you application listens on TCP ports, use this to specify the port. This should match `EXPOSE` configuration in your `Dockerfile`. If your application does not listen on TCP port, specify `0`.
+
+_Multiple ports will be supported in the future release._
+
+- Default: `80`
 
 ### .cpu
 
-....
+CPU resources your application unit needs. `1.0` = 1 core unit.
+
+- Default: `0.5`
 
 ### .memory
 
-....
+Memory limits for your application unit. You can use `m`, `g' to indicate mega bytes and giga bytes.
+
+- Default: `"500m"`
 
 ### .units
 
-...
+The number of application units to deploy.
+
+- Default: `1`
 
 ### .env
+
+Environment variables for your application. These variables will be passed to your application when they run in the container.
 
 ## Load Balancer
 
 ### .load_balancer.enabled
 
+To attach load balancer to your application, set this to `true`.
+
+- Default: `false`
+
 ### .load_balancer.https
 
+_(HTTPS is currently not supported.)_
+
 ### .load_balancer.port
+
+TCP port of the load balancer.
+
+- Default: `80`
 
 ## Load Balancer Health Check
 
 ### .load_balancer.health_check.interval
 
+- Default: `15s`
+
 ### .load_balancer.health_check.path
+
+- Default: `"/"`
 
 ### .load_balancer.health_check.status
 
+- Default: `"200-299"`
+
 ### .load_balancer.health_check.timeout
+
+- Default: `10s`
 
 ### .load_balancer.health_check.healthy-limit
 
+- Default: `3`
+
 ### .load_balancer.health_check.unhealthy-limit
+
+- Default: `3`
 
 ## AWS
 
 ### .aws.elb_name
 
-- default: `"{application-name}-elb"`
-- If no ELB Load Balancer found with this name, CLI will create and configure a new one.
+If no ELB Load Balancer found with this name, CLI will create and configure a new one.
+
+- Default: `"{application-name}-elb"`
 
 ### .aws.elb_target_group_name
 
-- default: `"{application-name}-elb-tg"`
-- If no ELB Target Group found with this name, CLI will create and configure a new one.
+If no ELB Target Group found with this name, CLI will create and configure a new one.
+
+- Default: `"{application-name}-elb-tg"`
 
 ### .aws.elb_security_group_name
 
-- default: `"{application-name}-elb-sg"`
-- If no EC2 Security Group found with this name, CLI will create and configure a new one.
+If no EC2 Security Group found with this name, CLI will create and configure a new one.
+
+- Default: `"{application-name}-elb-sg"`
 
 ### .aws.ecr_repo_name
 
