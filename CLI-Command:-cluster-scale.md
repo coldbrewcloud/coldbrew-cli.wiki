@@ -1,8 +1,8 @@
 ## Usage
 
-`coldbrew cluster-create <cluster-name> [flags]`
+`coldbrew cluster-scale <cluster-name> <instance-count> [flags]`
 
-`cluster-create` command helps you create a new cluster.
+`cluster-scale` command adjusts the desired number of ECS Container Instances of the cluster. See [here](https://github.com/coldbrewcloud/coldbrew-cli/wiki/Scaling-ECS-Container-Instances) for more details.
 
 ## Flags
 
