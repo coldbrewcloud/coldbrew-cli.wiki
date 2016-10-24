@@ -1,7 +1,7 @@
-## Usage
-
-`$ coldbrew deploy [flags]`
+_See [here](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Global-Flags) for global flags._
 
 ## Flags
 
-- `--docker-image`
+#### `--default`
+
+If you use this flag, **coldbrew-cli** will generate the configuration file with default settings with no confirmations. Otherwise, you will be asked for each configuration entries.
