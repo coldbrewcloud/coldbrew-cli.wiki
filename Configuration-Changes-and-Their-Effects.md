@@ -18,7 +18,7 @@ _In the future, we might implement to separate service-level changes (e.g. `.uni
 - `.env`
 - `.aws.ecr_repo_name` _(CLI will NOT delete old ECR Repository.)_
 
-## Ignored Changes
+## App-Level Changes
 
 Some configuration changes will be simply ignored after the initial `deploy`. Technically, the initial `deploy` run creates a new ECS Service, and, the later `deploy`s are simply updating the same ECS Service. And for that reason, some changes are difficult to apply without recreating resources.
 
