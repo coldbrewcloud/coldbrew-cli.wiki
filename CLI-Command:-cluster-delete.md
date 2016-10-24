@@ -1,6 +1,10 @@
-_See [here](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Global-Flags) for global flags._
+## Usage
+
+
 
 ## Flags
+
+_See [here](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Global-Flags) for global flags._
 
 #### `--yes` / `-y`
 
