@@ -2,7 +2,7 @@
 
 `coldbrew cluster-create <cluster-name> [flags]`
 
-`cluster-create` command helps you create a new cluster.
+`cluster-create` command helps you create a new cluster. **coldbrew-cli** will look at the current status and will try to create AWS resources to configure the cluster properly.
 
 ## Flags
 
