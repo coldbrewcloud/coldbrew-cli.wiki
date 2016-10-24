@@ -1,8 +1,8 @@
 ## Usage
 
-`coldbrew cluster-create <cluster-name> [flags]`
+`coldbrew delete [flags]`
 
-`cluster-create` command helps you create a new cluster.
+`delete` command helps you clean up resources for the application.
 
 ## Flags
 
