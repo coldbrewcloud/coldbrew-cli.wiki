@@ -1,8 +1,8 @@
 ## Usage
 
-`coldbrew cluster-create <cluster-name> [flags]`
+`coldbrew cluster-status <cluster-name> [flags]`
 
-`cluster-create` command helps you create a new cluster.
+`cluster-create` command shows you current status of the cluster.
 
 ## Flags
 
