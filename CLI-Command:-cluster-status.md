@@ -2,10 +2,7 @@ _See [here](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Global-Flags)
 
 ## Flags
 
-#### `--yes` / `-y`
+#### `--exclude-container-instances`
 
-If you use this flag, **coldbrew-cli** will delete all AWS resources with no confirmation.
+If you use this flag, **coldbrew-cli** will not include information about ECS Container Instances.
 
-#### `--continue`
-
-If you use this flag, **coldbrew-cli** will continue to delete other AWS resources in case of errors.
