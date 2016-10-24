@@ -1,8 +1,8 @@
 ## Usage
 
-`coldbrew cluster-create <cluster-name> [flags]`
+`coldbrew init [flags]`
 
-`cluster-create` command helps you create a new cluster.
+`init` is a utility command that helps you generate the [configuration file](https://github.com/coldbrewcloud/coldbrew-cli/wiki/Configuration-File). 
 
 ## Flags
 
