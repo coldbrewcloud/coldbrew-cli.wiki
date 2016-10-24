@@ -12,6 +12,9 @@ User defines criteria to determine when/how to scale the container instances in 
 
 ### Scaling In
 
+Current implementation simply set the desired capacity of auto scaling group to the target, and, it may cause some interruptions in running services.
+
+But, ideally, better scaling in procedure should be implemented in the following steps:
 E.g. need to remove container instance C1 which is running tasks for S1 and S2.
 - Deregister C1 from ECS cluster (use **--force** option to keep tasks running)
 - Tasks for S1 and S2 are still running in C1, but, ECS cluster will try to start tasks for S1 and S2 in other container instances.
