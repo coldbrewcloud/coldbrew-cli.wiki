@@ -143,6 +143,8 @@ If no EC2 Security Group found with this name, CLI will create and configure a n
 
 ### .aws.ecr_repo_name
 
+- Default: `"coldbrew/{app-name}"`
+
 ## Docker
 
 ### .docker.bin
