@@ -30,7 +30,7 @@ aws:
   ecr_namespace: coldbrew/echo
 
 docker:
-  bin: docker
+  bin: "/usr/local/bin/docker"
 ```
 
 ## App Attributes
