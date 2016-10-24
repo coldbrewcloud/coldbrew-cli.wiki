@@ -1,4 +1,7 @@
-## Configuration
+You can define your application's deployment and running behaviors using configuration file.
+
+A sample configuration file:
+
 ```yaml
 name: echo
 cluster: cluster1
@@ -30,10 +33,13 @@ docker:
   bin: docker
 ```
 
-## Main Attributes
+## App Attributes
 
 ### name
-Name of your application.
+Application name. Max 32 characters. Alphanumeric, underline, dash acceptable.
+
+### cluster
+Name of the cluster where your application will run. Max 32 characters. Alphanumeric, underline, dash acceptable.
 
 ### port
 TCP port your application is exposing. If your application does not expose any ports, specify `0`.
