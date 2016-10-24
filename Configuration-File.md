@@ -35,36 +35,70 @@ docker:
 
 ## App Attributes
 
-### name
+### .name
 Application name. Max 32 characters. Alphanumeric, underline, dash acceptable.
 
-### cluster
+### .cluster
 Name of the cluster where your application will run. Max 32 characters. Alphanumeric, underline, dash acceptable.
 
-### port
+### .port
 TCP port your application is exposing. If your application does not expose any ports, specify `0`.
 
-### cpu
+### .cpu
 
 ....
 
-### memory
+### .memory
 
 ....
+
+### .units
+
+...
+
+### .env
+
+## Load Balancer
+
+### .load_balancer.enabled
+
+### .load_balancer.https
+
+### .load_balancer.port
+
+## Load Balancer Health Check
+
+### .load_balancer.health_check.interval
+
+### .load_balancer.health_check.path
+
+### .load_balancer.health_check.status
+
+### .load_balancer.health_check.timeout
+
+### .load_balancer.health_check.healthy-limit
+
+### .load_balancer.health_check.unhealthy-limit
 
 ## AWS
 
-### elb_name
+### .aws.elb_name
 
 - default: `"{application-name}-elb"`
 - If no ELB Load Balancer found with this name, CLI will create and configure a new one.
 
-### elb_target_group_name
+### .aws.elb_target_group_name
 
 - default: `"{application-name}-elb-tg"`
 - If no ELB Target Group found with this name, CLI will create and configure a new one.
 
-### elb_security_group_name
+### .aws.elb_security_group_name
 
 - default: `"{application-name}-elb-sg"`
 - If no EC2 Security Group found with this name, CLI will create and configure a new one.
+
+### .aws.ecr_repo_name
+
+## Docker
+
+### .docker.bin
