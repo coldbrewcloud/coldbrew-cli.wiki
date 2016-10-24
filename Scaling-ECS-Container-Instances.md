@@ -8,6 +8,8 @@ User can set the desired capacity (the number of container instances in ECS clus
 
 User defines criteria to determine when/how to scale the container instances in ECS cluster.
 
+_This is not implemented in the current version._
+
 ## Scaling Procedures
 
 ### Scaling In
