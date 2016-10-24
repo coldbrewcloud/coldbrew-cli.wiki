@@ -1,8 +1,8 @@
 ## Usage
 
-`coldbrew cluster-create <cluster-name> [flags]`
+`coldbrew deploy [flags]`
 
-`cluster-create` command helps you create a new cluster.
+`deploy` builds and pushes Docker image of your application, and, update ECS resources to deploy new Docker image. It will also create and configure AWS resources as needed.
 
 ## Flags
 
