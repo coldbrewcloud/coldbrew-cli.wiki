@@ -147,23 +147,25 @@ The number of consecutive failed health checks required before considering a tar
 
 #### .aws.elb_name
 
-If no ELB Load Balancer found with this name, CLI will create and configure a new one.
+By default, **coldbrew-cli** will create and configure an ELB Load Balancer for your application. But, if you want to use an existing ELB load balancer, you can specify the name of it here.
 
 - Default: `"{application-name}-elb"`
 
 #### .aws.elb_target_group_name
 
-If no ELB Target Group found with this name, CLI will create and configure a new one.
+By default, **coldbrew-cli** will create and configure an ELB Target Group for your application. But, if you want to use an existing ELB Target Group, you can specify the name of it here. Make sure your ELB Target Group is properly configured with your ELB Load Balancer (e.g. having listeners).
 
 - Default: `"{application-name}-elb-tg"`
 
 #### .aws.elb_security_group_name
 
-If no EC2 Security Group found with this name, CLI will create and configure a new one.
+By default, **coldbrew-cli** will create and configure an EC2 Security Group for the ELB Load Balanacer. But, if you want to use an existing EC2 Security Group, you can specify the name of it here. 
 
 - Default: `"{application-name}-elb-sg"`
 
 #### .aws.ecr_repo_name
+
+Specify the name of ECR Repository of your application's Docker images. 
 
 - Default: `"coldbrew/{app-name}"`
 
