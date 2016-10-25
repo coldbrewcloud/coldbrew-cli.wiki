@@ -34,5 +34,6 @@ When you're done with your application and no longer need to run it, you run `co
 A cluster can be managed/configured using cluster management commands:
 
 - `coldbrew cluster-create`: Create and configure a new cluster.
+- `coldbrew cluster-scale`: Adjust cluster computing capacity (Docker hosts or ECS Container Instances)
 - `coldbrew cluster-status`: Check the current running status of cluster.
 - `coldbrew cluster-delete`: Delete and clean up all resources for the cluster.
