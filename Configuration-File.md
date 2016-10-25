@@ -1,6 +1,6 @@
-You can define your application's deployment and running behaviors using configuration file.
+Configuration file defines how your application should be configured and deployed in the target environment (AWS). You can think of a configuration file as a manifest or a blueprint of the target infrastructure.
 
-A sample configuration file:
+Here's a sample configuration file in YAML format:
 
 ```yaml
 name: echo
@@ -33,122 +33,138 @@ docker:
   bin: "/usr/local/bin/docker"
 ```
 
-## App Attributes
+## Attributes
 
-### .name
+### Application
 
-Application name. Max 32 characters. Alphanumeric, underline, dash acceptable.
+#### .name
+
+Name of the application.
 
 - Default: _(application directory name)_
+- Limits: Max 32 characters. Alphanumeric, underline, and dash characters.
 
-### .cluster
+#### .cluster
 
-Name of the cluster where your application will run. Max 32 characters. Alphanumeric, underline, dash acceptable.
+Name of the cluster where your application will run. You use [cluster-create](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Command:-cluster-create) command to create a new cluster.
 
 - Default: `"cluster1"`
+- Limits: Max 32 characters. Alphanumeric, underline, and dash characters.
 
-### .port
+#### .port
 
-If you application listens on TCP ports, use this to specify the port. This should match `EXPOSE` configuration in your `Dockerfile`. If your application does not listen on TCP port, specify `0`.
+Specify a port number if your application listens on a TCP port. This must match the value of `EXPOSE` in  `Dockerfile`. 
+
+If your application does not listen on TCP port, specify `0`.
 
 _Multiple ports will be supported in the future release._
 
 - Default: `80`
 
-### .cpu
+#### .cpu
 
 CPU resources your application unit needs. `1.0` = 1 core unit.
 
 - Default: `0.5`
 
-### .memory
+#### .memory
 
 Memory limits for your application unit. You can use `m`, `g' to indicate mega bytes and giga bytes.
 
 - Default: `"500m"`
 
-### .units
+#### .units
 
 The number of application units to deploy.
 
 - Default: `1`
 
-### .env
+#### .env
 
 Environment variables for your application. These variables will be passed to your application when they run in the container.
 
-## Load Balancer
+### Load Balancer
 
-### .load_balancer.enabled
+#### .load_balancer.enabled
 
 To attach load balancer to your application, set this to `true`.
 
 - Default: `false`
 
-### .load_balancer.https
+#### .load_balancer.https
 
 _(HTTPS is currently not supported.)_
 
-### .load_balancer.port
+#### .load_balancer.port
 
 TCP port of the load balancer.
 
 - Default: `80`
 
-## Load Balancer Health Check
+### Load Balancer Health Check
 
-### .load_balancer.health_check.interval
+#### .load_balancer.health_check.interval
 
 - Default: `15s`
 
-### .load_balancer.health_check.path
+#### .load_balancer.health_check.path
 
 - Default: `"/"`
 
-### .load_balancer.health_check.status
+#### .load_balancer.health_check.status
 
 - Default: `"200-299"`
 
-### .load_balancer.health_check.timeout
+#### .load_balancer.health_check.timeout
 
 - Default: `10s`
 
-### .load_balancer.health_check.healthy-limit
+#### .load_balancer.health_check.healthy-limit
 
 - Default: `3`
 
-### .load_balancer.health_check.unhealthy-limit
+#### .load_balancer.health_check.unhealthy-limit
 
 - Default: `3`
 
-## AWS
+### AWS
 
-### .aws.elb_name
+#### .aws.elb_name
 
 If no ELB Load Balancer found with this name, CLI will create and configure a new one.
 
 - Default: `"{application-name}-elb"`
 
-### .aws.elb_target_group_name
+#### .aws.elb_target_group_name
 
 If no ELB Target Group found with this name, CLI will create and configure a new one.
 
 - Default: `"{application-name}-elb-tg"`
 
-### .aws.elb_security_group_name
+#### .aws.elb_security_group_name
 
 If no EC2 Security Group found with this name, CLI will create and configure a new one.
 
 - Default: `"{application-name}-elb-sg"`
 
-### .aws.ecr_repo_name
+#### .aws.ecr_repo_name
 
 - Default: `"coldbrew/{app-name}"`
 
-## Docker
+### Docker
 
-### .docker.bin
+#### .docker.bin
 
 **coldbrew-cli** use `docker` executable to build and push Docker images. You can use this to specify your own docker executable (e.g. `"/usr/local/bin/docker"`)
 
 - Default: `docker`
+
+## Deployment and Configuration Changes
+
+When you `deploy` your application for the first time, configuration file will be used to create and configure AWS resources for your application. If you make some changes in the configuration file and `deploy` again, not all changes will be reflected immediately. See [this](https://github.com/coldbrewcloud/coldbrew-cli/wiki/Configuration-Changes-and-Their-Effects) for more details.
+
+## Configuration File
+
+Typically you can put the configuration file at the root directory of your project, but, if the configuration file is located in different location, you can use `--config` flag to specify its path (either absolute path or relative to the application directory). 
+
+Currently, `json` or `yaml` file formats are supported. You can specify the format using `--config-format` flag.
