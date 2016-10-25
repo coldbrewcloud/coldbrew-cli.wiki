@@ -37,21 +37,21 @@ docker:
 
 ### Application
 
-#### .name
+#### `.name`
 
 Name of the application.
 
 - Default: _(application directory name)_
 - Limits: Max 32 characters. Alphanumeric, underline, and dash characters.
 
-#### .cluster
+#### `.cluster`
 
 Name of the cluster where your application will run. You use [cluster-create](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Command:-cluster-create) command to create a new cluster.
 
 - Default: `"cluster1"`
 - Limits: Max 32 characters. Alphanumeric, underline, and dash characters.
 
-#### .port
+#### `.port`
 
 Specify a port number if your application listens on a TCP port. This must match the value of `EXPOSE` in  `Dockerfile`. 
 
@@ -61,43 +61,43 @@ _Multiple ports will be supported in the future release._
 
 - Default: `80`
 
-#### .cpu
+#### `.cpu`
 
 CPU resources your application unit needs. `1.0` = 1 core unit.
 
 - Default: `0.5`
 
-#### .memory
+#### `.memory`
 
 Memory limits for your application unit. You can use `m`, `g' to indicate mega bytes and giga bytes.
 
 - Default: `"500m"`
 
-#### .units
+#### `.units`
 
 The number of application units to deploy.
 
 - Default: `1`
 
-#### .env
+#### `.env`
 
 Environment variables for your application. These variables will be passed to your application when they run in the container.
 
 ### Load Balancer
 
-#### .load_balancer.enabled
+#### `.load_balancer.enabled`
 
 Set this to `true` if you want to attach a load balancer to the application. Otherwise the application will not have a load balancer.
 
 - Default: `false`
 
-#### .load_balancer.https
+#### `.load_balancer.https`
 
 Set this to `true` to set up a HTTPS load balancer. _This is not supported in the current version._
 
 - Default: `false`
 
-#### .load_balancer.port
+#### `.load_balancer.port`
 
 Listening port (TCP) of the load balancer.
 
@@ -107,37 +107,37 @@ Listening port (TCP) of the load balancer.
 
 Load balancer periodically sends requests to your application units to test their status. These tests are called health checks.
 
-#### .load_balancer.health_check.interval
+#### `.load_balancer.health_check.interval`
 
 The approximate amount of time between health checks of an individual application unit. The range is 5 to 300 seconds.
 
 - Default: `15s`
 
-#### .load_balancer.health_check.path
+#### `.load_balancer.health_check.path`
 
 The ping path that is the destination on the targets for health checks.
 
 - Default: `"/"`
 
-#### .load_balancer.health_check.status
+#### `.load_balancer.health_check.status`
 
 The HTTP codes to use when checking for a successful response from a target. You can specify a single status (e.g. `"200"`), multiple statuses (`"200,201,202"`), or a range of status (`"200-299"`). 
 
 - Default: `"200-299"`
 
-#### .load_balancer.health_check.timeout
+#### `.load_balancer.health_check.timeout`
 
 The amount of time during which no response from a target means a failed health check. The range is 2 to 60 seconds.
 
 - Default: `10s`
 
-#### .load_balancer.health_check.healthy-limit
+#### `.load_balancer.health_check.healthy-limit`
 
 The number of consecutive successful health checks required before considering an unhealthy target healthy. The range is 2 to 10.
 
 - Default: `3`
 
-#### .load_balancer.health_check.unhealthy-limit
+#### `.load_balancer.health_check.unhealthy-limit`
 
 The number of consecutive failed health checks required before considering a target unhealthy. The range is 2 to 10.
 
@@ -145,25 +145,25 @@ The number of consecutive failed health checks required before considering a tar
 
 ### AWS
 
-#### .aws.elb_name
+#### `.aws.elb_name`
 
 By default, **coldbrew-cli** will create and configure an ELB Load Balancer for your application. But, if you want to use an existing ELB load balancer, you can specify the name of it here.
 
 - Default: `"{application-name}-elb"`
 
-#### .aws.elb_target_group_name
+#### `.aws.elb_target_group_name`
 
 By default, **coldbrew-cli** will create and configure an ELB Target Group for your application. But, if you want to use an existing ELB Target Group, you can specify the name of it here. Make sure your ELB Target Group is properly configured with your ELB Load Balancer (e.g. having listeners).
 
 - Default: `"{application-name}-elb-tg"`
 
-#### .aws.elb_security_group_name
+#### `.aws.elb_security_group_name`
 
 By default, **coldbrew-cli** will create and configure an EC2 Security Group for the ELB Load Balanacer. But, if you want to use an existing EC2 Security Group, you can specify the name of it here. 
 
 - Default: `"{application-name}-elb-sg"`
 
-#### .aws.ecr_repo_name
+#### `.aws.ecr_repo_name`
 
 Specify the name of ECR Repository of your application's Docker images. 
 
@@ -171,7 +171,7 @@ Specify the name of ECR Repository of your application's Docker images.
 
 ### Docker
 
-#### .docker.bin
+#### `.docker.bin`
 
 **coldbrew-cli** use `docker` executable to build and push Docker images. You can use this to specify your own docker executable (e.g. `"/usr/local/bin/docker"`)
 
