@@ -28,6 +28,10 @@ Set the initial number of ECS Container Instances for your ECS Cluster.
 
 Specify the name of key pair you want to assign to ECS Container Instances. If you don't specify this, **coldbrew-cli** will try to find the default key from your account, and, will confirm with you. 
 
+#### `--disable-keypair`
+
+Use this flag if you don't want to assign key pairs to the ECS Container Instances.
+
 #### `--instance-profile`
 
 By default, **coldbrew-cli** will create a default IAM Instance Profile for the ECS Container Instances for you. But, if you want to use your own IAM Instance Profile, specify the name using this flag.
