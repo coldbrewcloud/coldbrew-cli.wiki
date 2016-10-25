@@ -105,39 +105,41 @@ Listening port (TCP) of the load balancer.
 
 ### Load Balancer Health Check
 
-Load balancer (ELB Target Group) does perform health checks on your application units.
+Load balancer periodically sends requests to your application units to test their status. These tests are called health checks.
 
 #### .load_balancer.health_check.interval
 
-Defines how often health check should be performed on each application unit.
+The approximate amount of time between health checks of an individual application unit. The range is 5 to 300 seconds.
 
 - Default: `15s`
 
 #### .load_balancer.health_check.path
 
-Specifies the URL path for the health check. Load balancer will make a HTTP request to this URL path to determine application unit's health.
+The ping path that is the destination on the targets for health checks.
 
 - Default: `"/"`
 
 #### .load_balancer.health_check.status
 
-Specifies expected HTTP status. To pass the health checks, your application needs to return these status codes when received a HTTP request on the health check path (`.load_balancer.health_check.path`). This can be a single status (e.g. `"200"`), multiple statuses (`"200,201,202"`), or a range of status (`"200-299"`). 
+The HTTP codes to use when checking for a successful response from a target. You can specify a single status (e.g. `"200"`), multiple statuses (`"200,201,202"`), or a range of status (`"200-299"`). 
 
 - Default: `"200-299"`
 
 #### .load_balancer.health_check.timeout
 
-Timeout limits of each individual health check request. To pass the health check, your application needs to return HTTP status within this time limit.
+The amount of time during which no response from a target means a failed health check. The range is 2 to 60 seconds.
 
 - Default: `10s`
 
 #### .load_balancer.health_check.healthy-limit
 
-If your application passes
+The number of consecutive successful health checks required before considering an unhealthy target healthy. The range is 2 to 10.
 
 - Default: `3`
 
 #### .load_balancer.health_check.unhealthy-limit
+
+The number of consecutive failed health checks required before considering a target unhealthy. The range is 2 to 10.
 
 - Default: `3`
 
