@@ -87,39 +87,53 @@ Environment variables for your application. These variables will be passed to yo
 
 #### .load_balancer.enabled
 
-To attach load balancer to your application, set this to `true`.
+Set this to `true` if you want to attach a load balancer to the application. Otherwise the application will not have a load balancer.
 
 - Default: `false`
 
 #### .load_balancer.https
 
-_(HTTPS is currently not supported.)_
+Set this to `true` to set up a HTTPS load balancer. _This is not supported in the current version._
+
+- Default: `false`
 
 #### .load_balancer.port
 
-TCP port of the load balancer.
+Listening port (TCP) of the load balancer.
 
 - Default: `80`
 
 ### Load Balancer Health Check
 
+Load balancer (ELB Target Group) does perform health checks on your application units.
+
 #### .load_balancer.health_check.interval
+
+Defines how often health check should be performed on each application unit.
 
 - Default: `15s`
 
 #### .load_balancer.health_check.path
 
+Specifies the URL path for the health check. Load balancer will make a HTTP request to this URL path to determine application unit's health.
+
 - Default: `"/"`
 
 #### .load_balancer.health_check.status
+
+Specifies expected HTTP status. To pass the health checks, your application needs to return these status codes when received a HTTP request on the health check path (`.load_balancer.health_check.path`). This can be a single status (e.g. `"200"`), multiple statuses (`"200,201,202"`), or a range of status (`"200-299"`). 
 
 - Default: `"200-299"`
 
 #### .load_balancer.health_check.timeout
 
+Timeout limits of each individual health check request. To pass the health check, your application needs to return HTTP status within this time limit.
+
 - Default: `10s`
 
 #### .load_balancer.health_check.healthy-limit
+
+If your application passes
 
 - Default: `3`
 
