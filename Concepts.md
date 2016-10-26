@@ -2,7 +2,7 @@
 
 **coldbrew-cli** is based on two simple concepts: _clusters_ and _apps_.
 
-<img src="https://s3-us-west-2.amazonaws.com/media.coldbrewcloud.com/assets/coldbrew-cli/concept1.png" width="350">
+<img src="https://raw.githubusercontent.com/coldbrewcloud/assets/master/coldbrew-cli/concept.png" width="350">
 
 ### Applications / Apps
 
