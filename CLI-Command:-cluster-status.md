@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/coldbrewcloud/assets/master/coldbrew-cli/command-cluster-status.gif?v=1" width="800">
+
 ## Usage
 
 `coldbrew cluster-status <cluster-name> [flags]`
