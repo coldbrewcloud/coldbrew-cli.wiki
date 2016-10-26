@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/coldbrewcloud/assets/master/coldbrew-cli/command-cluster-create.gif?v=1" width="800">
+
 ## Usage
 
 `coldbrew cluster-create <cluster-name> [flags]`
