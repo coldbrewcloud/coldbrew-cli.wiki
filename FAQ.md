@@ -1,3 +1,10 @@
+#### What do I need to use **coldbrew-cli**?
+- Docker and AWS.
+- More specifically
+  - [Docker](https://www.docker.com/) installed in your system
+  - Either local Docker image to push or `Dockerfile` of your application
+  - Your AWS access keys
+
 #### Which AWS regions does **coldbrew-cli** support?
 - You can use **coldbrew-cli** in all [AWS regions that support ECS](http://docs.aws.amazon.com/general/latest/gr/rande.html#ecs_region).
 
