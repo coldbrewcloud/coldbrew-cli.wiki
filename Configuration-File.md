@@ -12,8 +12,8 @@ units: 4
 
 load_balancer:
   enabled: true                      
-  https: no                         
   port: 80                          
+  https_port: 443
                                     
   health_check:
     interval: 30s                   
@@ -27,6 +27,7 @@ aws:
   elb_name: echo_elb
   elb_target_group_name: echo_elb_tg
   elb_security_group_name: echo_elb_sg
+  elb_certificate_arn: "arn:aws:acm:region_name:account_id:certificate/identifier"
   ecr_namespace: coldbrew/echo
 
 docker:
@@ -91,17 +92,17 @@ Set this to `true` if you want to attach a load balancer to the application. Oth
 
 - Default: `false`
 
-#### `.load_balancer.https`
-
-Set this to `true` to set up a HTTPS load balancer. _This is not supported in the current version._
-
-- Default: `false`
-
 #### `.load_balancer.port`
 
-Listening port (TCP) of the load balancer.
+Listening port (TCP) of the load balancer. If you're enabling HTTPS (`.load_balancer.https_port`), you can disable HTTP traffic by specifying `0`.
 
 - Default: `80`
+
+#### `.load_balancer.https_port`
+
+HTTPS port for the load balancer. To enable HTTPS traffic, you have to specify HTTPS port number (typically `443`) using this attribute. You also have to specify ACM Certificate ARN using `.aws.elb_certificate_arn` config.
+
+- Default: `(none)`
 
 ### Load Balancer Health Check
 
@@ -162,6 +163,12 @@ By default, **coldbrew-cli** will create and configure an ELB Target Group for y
 By default, **coldbrew-cli** will create and configure an EC2 Security Group for the ELB Load Balanacer. But, if you want to use an existing EC2 Security Group, you can specify the name of it here. 
 
 - Default: `"{application-name}-elb-sg"`
+
+#### `.aws.elb_certificate_arn`
+
+To enable HTTPS for ELB Load Balancer, you must specify ACM Certificate ARN.
+
+- Default: `(none)`
 
 #### `.aws.ecr_repo_name`
 
