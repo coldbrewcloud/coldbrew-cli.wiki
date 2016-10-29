@@ -37,3 +37,11 @@ Use this flag if you don't want to assign key pairs to the ECS Container Instanc
 #### `--instance-profile`
 
 By default, **coldbrew-cli** will create a default IAM Instance Profile for the ECS Container Instances for you. But, if you want to use your own IAM Instance Profile, specify the name using this flag.
+
+#### `--instance-image`
+
+By default, **coldbrew-cli** uses the [default image](https://github.com/coldbrewcloud/coldbrew-cli-ami) for ECS Container Instances. If you want, you can use your own image by specifying the image ID (`ami-*`) with this flag. If your image is not based on Amazon ECS optimized image, consider providing custom userdata (`--instance-userdata`) too. E.g. `--instance-image ami-76d97f16`
+
+#### `--instance-userdata`
+
+You can override userdata for the ECS Container Instances by specifying the **file path** that contains your user data. E.g. `--instance-userdata myuserdata.sh`
