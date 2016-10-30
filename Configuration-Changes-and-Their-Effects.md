@@ -26,11 +26,12 @@ If you want to change these configurations, you will have to `delete` and re-`de
 
 - `.port`
 - `.load_balancer.enabled`
-- `.load_balancer.https`
+- `.load_balancer.https_port`
 - `.load_balancer.port`
 - `.aws.elb_name`
 - `.aws.elb_target_group_name`
 - `.aws.elb_security_group_name`
+- `.aws.elb_certificate_arn`
 
 ## App Name and Cluster Name
 
