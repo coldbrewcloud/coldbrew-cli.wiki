@@ -18,18 +18,16 @@ A cluster is identified by its name, and, it must be unique in your AWS account 
 
 _In the upcoming releases, applications in the same cluster might be able to connect or share resources between them._
 
-## App Deployment Flow
+## Application Commands
 
-A typical app deployment flow is like this:
-
-1. `coldbrew init`: Create a configuration file (e.g. `coldbrew.conf`) in your project.
-2. `coldbrew deploy`: Deploy your changes to the target cluster.
-3. `coldbrew status`: Check the running status of app.
-4. `coldbrew delete`: Delete all resources for the app.
+- `coldbrew init`: Create a configuration file (e.g. `coldbrew.conf`) in your project.
+- `coldbrew deploy`: Deploy your changes to the target cluster.
+- `coldbrew status`: Check the running status of app.
+- `coldbrew delete`: Delete all resources for the app.
 
 When you're done with your application and no longer need to run it, you run `coldbrew delete` to clean up all the resources that were managed by **coldbrew-cli**.
 
-## Cluster Management
+## Cluster Commands
 
 A cluster can be managed/configured using cluster management commands:
 
