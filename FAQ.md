@@ -5,7 +5,7 @@
   - Your AWS access keys
 
 #### Is **coldbrew-cli** free?
-- Yes. Using **coldbrew-cli** to deploy Docker containers to your _own_ AWS environment is completely free. _Pretty obvious, but you still have to pay for your AWS costs (like EC2 Instances, ELB Load Balancers, etc). There's nothing we can do about it._
+- Yes. Using **coldbrew-cli** to deploy Docker containers on your _own_ AWS environment is completely free. _Pretty obvious, but, you still have to pay for your AWS costs (like EC2 Instances, ELB Load Balancers, etc). There's nothing we can do about it._
 
 #### Why did you make this tool?
 
