@@ -16,6 +16,8 @@ _In the future, we might implement to separate service-level changes (e.g. `.uni
 - `.cpu`
 - `.memory`
 - `.env`
+- `.logging.driver`
+- `.logging.options`
 - `.aws.ecr_repo_name` _(CLI will NOT delete old ECR Repository.)_
 
 ## App-Level Changes
