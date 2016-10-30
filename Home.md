@@ -1,13 +1,12 @@
 # Documentations
 
-## Introduction
 - [Concepts](https://github.com/coldbrewcloud/coldbrew-cli/wiki/Concepts)
 - [Configuration File](https://github.com/coldbrewcloud/coldbrew-cli/wiki/Configuration-File)
   - [Configuration Changes and Their Effects](https://github.com/coldbrewcloud/coldbrew-cli/wiki/Configuration-Changes-and-Their-Effects)
 - [CLI Global Flags](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Global-Flags)
 - [FAQ](https://github.com/coldbrewcloud/coldbrew-cli/wiki/FAQ)
 
-## CLI Commands
+### CLI Commands
 - [cluster-create](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Command:-cluster-create)
 - [cluster-status](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Command:-cluster-status)
 - [cluster-scale](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Command:-cluster-scale)
