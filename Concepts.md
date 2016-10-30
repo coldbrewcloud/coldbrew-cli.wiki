@@ -23,9 +23,9 @@ _In the upcoming releases, applications in the same cluster might be able to con
 A typical app deployment flow is like this:
 
 1. `coldbrew init`: Create a configuration file (e.g. `coldbrew.conf`) in your project.
-2. _(You make code and configuration changes.)_
-3. `coldbrew deploy`: Deploy your changes to the target cluster.
-4. Repeat from #2.
+2. `coldbrew deploy`: Deploy your changes to the target cluster.
+3. `coldbrew status`: Check the running status of app.
+4. `coldbrew delete`: Delete all resources for the app.
 
 When you're done with your application and no longer need to run it, you run `coldbrew delete` to clean up all the resources that were managed by **coldbrew-cli**.
 
@@ -36,4 +36,4 @@ A cluster can be managed/configured using cluster management commands:
 - `coldbrew cluster-create`: Create and configure a new cluster.
 - `coldbrew cluster-scale`: Adjust cluster computing capacity (Docker hosts or ECS Container Instances)
 - `coldbrew cluster-status`: Check the current running status of cluster.
-- `coldbrew cluster-delete`: Delete and clean up all resources for the cluster.
+- `coldbrew cluster-delete`: Delete all resources for the cluster.
