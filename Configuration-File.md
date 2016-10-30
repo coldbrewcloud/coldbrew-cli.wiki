@@ -23,6 +23,11 @@ load_balancer:
     healthy_limit: 5
     unhealthy_limit: 5
 
+logging:
+  driver: awslogs
+  options:
+    awslogs-group: echologs
+
 aws:
   elb_name: echo_elb
   elb_target_group_name: echo_elb_tg
@@ -143,6 +148,20 @@ The number of consecutive successful health checks required before considering a
 The number of consecutive failed health checks required before considering a target unhealthy. The range is 2 to 10.
 
 - Default: `3`
+
+### Logging
+
+#### `.logging.driver`
+
+Logging driver name. See [here](http://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_LogConfiguration.html) for available logging drivers.
+
+[AWS Logs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) (CloudWatch Logs) is is installed in the default **coldbrew-cli** ECS Container Instances. To use it, simply specify `"awslogs"` here.
+
+#### `.logging.options`
+
+Logging driver specific options. 
+- [AWS Logs options](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) 
+- [Other driver options](https://docs.docker.com/engine/admin/logging/overview/)
 
 ### AWS
 
