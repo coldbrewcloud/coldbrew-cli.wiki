@@ -4,6 +4,9 @@
   - Either local Docker image to push or `Dockerfile` of your application
   - Your AWS access keys
 
+#### What languages tech stacks does **coldbrew-cli** support?
+- You can write your applications in any languages or tech stacks as long as it can be Docker-containerized.
+
 #### Is **coldbrew-cli** free?
 - Yes. Using **coldbrew-cli** to deploy Docker containers on your _own_ AWS environment is completely free. _Pretty obvious, but, you still have to pay for your AWS costs (like EC2 Instances, ELB Load Balancers, etc). There's nothing we can do about it._
 
