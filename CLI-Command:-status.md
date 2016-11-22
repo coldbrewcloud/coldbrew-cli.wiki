@@ -9,3 +9,11 @@
 ## Flags
 
 _See [here](https://github.com/coldbrewcloud/coldbrew-cli/wiki/CLI-Global-Flags) for global flags._
+
+#### `--app-name`
+
+App name. If you use this flag, this will override app name in the configuration file _(if any)_.
+
+#### `--cluster-name`
+
+Cluster name. If you use this flag, this will override cluster name in the configuration file _(if any)_.
