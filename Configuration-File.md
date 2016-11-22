@@ -33,7 +33,7 @@ aws:
   elb_target_group_name: echo_elb_tg
   elb_security_group_name: echo_elb_sg
   elb_certificate_arn: "arn:aws:acm:region_name:account_id:certificate/identifier"
-  ecr_namespace: coldbrew/echo
+  ecr_repo_name: coldbrew/echo
 
 docker:
   bin: "/usr/local/bin/docker"
